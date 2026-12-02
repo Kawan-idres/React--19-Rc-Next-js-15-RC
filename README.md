@@ -1,72 +1,34 @@
-# Next.js Project with React 19 and Next.js 15 RC
+# React 19 RC and Next.js 15 RC practice demo
 
-This project demonstrates the new features of React 19 RC and Next.js 15 RC, specifically the optimization that prevents unnecessary re-renders in child components when the parent state changes.
+A small practice app from mid-2024, created to try the then-release-candidate versions of React 19 and Next.js 15. It shows a parent component whose counter updates every second, and a child component that does not receive that state, as a way to observe re-render behaviour. The React Compiler flag is enabled in `next.config.mjs`.
 
-## Features
+This is a learning snapshot, not a maintained production app. The dependencies are still pinned to those RC releases.
 
-- **Efficient Re-renders**: Child components won't re-render unless necessary, even if the parent state changes.
-- **Simplified Code**: No need for `React.memo` to optimize performance.
-- **Enhanced Performance**: Out-of-the-box improvements for smoother and faster applications.
+## Stack
 
-## Setup
+- Next.js 15.0.0-rc (Pages Router)
+- React 19 RC
+- JavaScript
+- Experimental React Compiler (`experimental.reactCompiler`)
 
-1. **Clone the repository:**
+## Getting started
 
-    ```bash
-    git clone https://github.com/your-username/your-repo.git
-    cd your-repo
-    ```
-
-2. **Install dependencies:**
-
-    ```bash
-    npm install
-    ```
-
-3. **Run the development server:**
-
-    ```bash
-    npm run dev
-    ```
-
-    Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-## Project Structure
-
-- **components/ParentComponent.js**: Parent component that manages state and triggers re-renders.
-- **components/ChildComponent.js**: Child component that does not re-render unnecessarily.
-- **pages/index.js**: Entry point for the Next.js application.
-
-## Example Code
-
-### Parent Component
-
-```jsx
-// components/ParentComponent.js
-
-import React, { useState, useEffect } from 'react';
-import ChildComponent from './ChildComponent';
-
-const ParentComponent = () => {
-  const [counter, setCounter] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCounter((prevCounter) => prevCounter + 1);
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div>
-      <h1>Parent Component</h1>
-      <p>Counter: {counter}</p>
-      <ChildComponent />
-    </div>
-  );
-};
-
-export default ParentComponent;
-
+```bash
+git clone https://github.com/Kawan-idres/React--19-Rc-Next-js-15-RC.git
+cd React--19-Rc-Next-js-15-RC
+npm install
+npm run dev
 ```
+
+Open [http://localhost:3000](http://localhost:3000).
+
+```bash
+npm run build
+npm start
+```
+
+## Project structure
+
+- `src/components/Parent.jsx` — increments a counter once a second
+- `src/components/child.jsx` — child UI that does not take the counter as a prop
+- `src/pages/index.js` — renders the parent component
